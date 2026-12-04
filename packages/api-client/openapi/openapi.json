@@ -15,6 +15,48 @@
         ]
       }
     },
+    "/api/v1/collection/demo": {
+      "post": {
+        "operationId": "CollectionDemoController_start",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "CollectionDemo"
+        ]
+      }
+    },
+    "/api/v1/collection/demo/{id}": {
+      "get": {
+        "operationId": "CollectionDemoController_view",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "CollectionDemo"
+        ]
+      }
+    },
+    "/api/v1/collection/demo/{id}/step": {
+      "post": {
+        "operationId": "CollectionDemoController_step",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "CollectionDemo"
+        ]
+      }
+    },
     "/api/v1/collection/dashboard": {
       "get": {
         "operationId": "OwnerDashboardController_report",

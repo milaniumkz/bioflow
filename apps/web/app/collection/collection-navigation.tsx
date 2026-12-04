@@ -84,7 +84,12 @@ export function CollectionNavigation({
         ))}
       </nav>
       <div className="c-menu-bottom">
-        {owner ? <a href="/collection/admin">Администрирование</a> : null}
+        {owner ? (
+          <>
+            <a href="/collection/demo">Демонстрационный стенд</a>
+            <a href="/collection/admin">Администрирование</a>
+          </>
+        ) : null}
         <button
           type="button"
           onClick={() => {
