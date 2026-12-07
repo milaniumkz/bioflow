@@ -112,6 +112,9 @@ jobs:
         working-directory: apps/mobile
       - run: cd android && ./gradlew testDebugUnitTest
         working-directory: apps/mobile
+        env:
+          # Also reaches forked test JVMs used by Flutter plugin tests.
+          JAVA_TOOL_OPTIONS: -Drobolectric.dependency.repo.url=https://repo.maven.apache.org/maven2
       - uses: actions/upload-artifact@v4
         with:
           name: BIOFLOW-test-apk
