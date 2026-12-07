@@ -39,6 +39,17 @@ jobs:
       - run: npm run prisma:generate
       - run: npm run prisma:deploy && npm run seed
       - run: npm run lint && npm test && npm run build
+      - name: Verify public store policy pages in the built web application
+        run: |
+          node --test infrastructure/verify-collection-store-pages.test.mjs
+          node node_modules/next/dist/bin/next start apps/web -p 3100 > /tmp/store-pages-web.log 2>&1 &
+          web_pid=$!
+          trap 'kill "$web_pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://localhost:3100/collection >/dev/null; then break; fi
+            sleep 1
+          done
+          node infrastructure/verify-collection-store-pages.mjs http://localhost:3100
       - run: npm run openapi:generate
       - run: |
           docker run -d --name bioflow-ci-s3 -p 9000:8333 -v "$PWD/infrastructure/s3-development.json:/etc/seaweed/s3.json:ro" chrislusf/seaweedfs:4.48@sha256:4e61d15fd35994cb1e43e1e553dff106794841fd9a99ade2fc8c8bfce4d7872d server -dir=/data -master.volumeSizeLimitMB=100 -volume.max=8 -s3 -s3.config=/etc/seaweed/s3.json -ip=127.0.0.1 -ip.bind=0.0.0.0

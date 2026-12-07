@@ -1,4 +1,8 @@
 import {
+  CollectionDemoController,
+  CollectionDemoService,
+} from "./collection-demo";
+import {
   OwnerDashboardController,
   OwnerDashboardService,
 } from "./collection-owner-dashboard";
@@ -200,6 +204,7 @@ class CollectionDriverController {
 }
 @Module({
   controllers: [
+    CollectionDemoController,
     OwnerDashboardController,
     CollectorReportsController,
     CollectionController,
@@ -209,6 +214,7 @@ class CollectionDriverController {
     CollectionAdminController,
   ],
   providers: [
+    CollectionDemoService,
     OwnerDashboardService,
     CollectorReportsService,
     CollectionService,

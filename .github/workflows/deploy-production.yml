@@ -322,4 +322,5 @@ jobs:
         run: |
           curl --fail --retry 8 --retry-delay 5 https://release.109.235.118.171.sslip.io/api/v1/health
           curl --fail --retry 8 --retry-delay 5 https://release.109.235.118.171.sslip.io/collection -o /dev/null
+          node infrastructure/verify-collection-store-pages.mjs https://release.109.235.118.171.sslip.io
           curl --fail --retry 8 --retry-delay 5 http://109.235.118.171/api/v1/health
